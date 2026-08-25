@@ -1,0 +1,6 @@
+crewai==1.15.10
+splunk-sdk==2.1.1
+pandas==3.0.5
+scikit-learn==1.9.0
+python-dotenv==1.2.2
+pytest==9.1.1
