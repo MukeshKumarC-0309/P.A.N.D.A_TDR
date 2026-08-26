@@ -21,6 +21,7 @@ from panda_tdr.detections import (
     detect_failed_login_attacks,
     detect_multistage_chains,
 )
+from panda_tdr.polish_guard import polish_rejection_reason
 from panda_tdr.reporter import (
     render_account_creation_alert,
     render_alert,
@@ -55,11 +56,18 @@ def polish(card):
     return str(crew.kickoff(inputs={"card": card}))
 
 
+def polish_guarded(card, severity):
+    polished = polish(card)
+    reason = polish_rejection_reason(card, polished, severity)
+    if reason:
+        print(f"[!] polish rejected ({reason}); shipping the deterministic card.")
+        return card
+    return polished
+
+
 def emit(label, report, severity):
     print(f"===== {label}  [severity={severity}] =====")
     print(report)
-    if severity.lower() not in report.lower():
-        print(f"[!] WARNING: polished text did not clearly state severity '{severity}'.")
     print()
 
 
@@ -84,26 +92,26 @@ def main():
     print(f"[*] Correlated identities: {len(inputs)}")
     for n, inp in enumerate(inputs, 1):
         severity, _ = score(inp, clf)
-        report = polish(render_alert(inp, clf))
+        report = polish_guarded(render_alert(inp, clf), severity)
         emit(f"CORRELATION ALERT {n}/{len(inputs)}", report, severity)
 
     detections = detect_failed_login_attacks(windows)
     print(f"[*] Failed-login detections: {len(detections)}")
     for n, det in enumerate(detections, 1):
         severity = assess_severity(det)
-        report = polish(render_detection_alert(det))
+        report = polish_guarded(render_detection_alert(det), severity)
         emit(f"{det.detection_type.upper()} DETECTION {n}/{len(detections)}", report, severity)
 
     creations = detect_account_creations(creation_rows)
     print(f"[*] Account-creation detections: {len(creations)}")
     for n, det in enumerate(creations, 1):
-        report = polish(render_account_creation_alert(det))
+        report = polish_guarded(render_account_creation_alert(det), det.severity)
         emit(f"ACCOUNT-CREATION DETECTION {n}/{len(creations)}", report, det.severity)
 
     chains = detect_multistage_chains(windows, successes, creations)
     print(f"[*] Multi-stage chains: {len(chains)}")
     for n, chain in enumerate(chains, 1):
-        report = polish(render_chain_alert(chain))
+        report = polish_guarded(render_chain_alert(chain), chain.severity)
         emit(f"MULTI-STAGE CHAIN {n}/{len(chains)}", report, chain.severity)
 
     if not inputs and not detections and not creations and not chains:
