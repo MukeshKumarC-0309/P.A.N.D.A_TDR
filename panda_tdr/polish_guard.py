@@ -18,3 +18,14 @@ def polish_rejection_reason(card, polished, severity):
     if fabricated:
         return f"fabricated IP(s): {sorted(fabricated)}"
     return None
+
+
+def guarded_polish(card, severity, polish_fn):
+    try:
+        polished = polish_fn(card)
+    except Exception as err:
+        return card, f"polish failed ({type(err).__name__})"
+    reason = polish_rejection_reason(card, polished, severity)
+    if reason:
+        return card, f"polish rejected ({reason})"
+    return polished, None
