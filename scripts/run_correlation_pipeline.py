@@ -15,7 +15,7 @@ from panda_tdr.alerting import build_alert
 from panda_tdr.severity_model import train_severity_tree
 from panda_tdr.windows_source import get_windows_records
 
-COWRIE_LOG = r"C:\PANDA_TDR\test_data\cowrie.json"
+COWRIE_LOG = str(pathlib.Path(__file__).resolve().parent.parent / "test_data" / "cowrie.json")
 
 
 def run(cowrie_records, windows_records):

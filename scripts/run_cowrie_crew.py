@@ -17,7 +17,7 @@ from panda_tdr.crews.cowrie_crew import (
     summarize_sessions_task,
 )
 
-LOG_PATH = r"C:\PANDA_TDR\test_data\cowrie.json"
+LOG_PATH = str(pathlib.Path(__file__).resolve().parent.parent / "test_data" / "cowrie.json")
 
 
 def main():

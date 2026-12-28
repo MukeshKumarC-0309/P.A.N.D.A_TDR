@@ -12,7 +12,7 @@ from cowrie_detector import parse_lines
 from panda_tdr import correlation as corr
 from panda_tdr.windows_source import get_windows_records
 
-COWRIE_LOG = r"C:\PANDA_TDR\test_data\cowrie.json"
+COWRIE_LOG = str(pathlib.Path(__file__).resolve().parent.parent / "test_data" / "cowrie.json")
 
 HIGH_MAX_SECONDS = 180
 
