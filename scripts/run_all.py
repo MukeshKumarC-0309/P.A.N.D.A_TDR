@@ -12,7 +12,7 @@ sys.stderr.reconfigure(encoding="utf-8")
 from crewai import Crew
 
 from panda_tdr import correlation as corr
-from panda_tdr.alerting import score, _RECOMMENDED_ACTION
+from panda_tdr.alerting import score
 from panda_tdr.cowrie_source import get_cowrie_records
 from panda_tdr.crews.reporter_crew import polish_alert_task, reporter_agent
 from panda_tdr.detections import (

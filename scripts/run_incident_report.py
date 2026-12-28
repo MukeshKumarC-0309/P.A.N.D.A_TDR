@@ -14,7 +14,6 @@ from panda_tdr.crews.reporter_crew import polish_section_task, reporter_agent
 from panda_tdr.detections import detect_account_creations, detect_multistage_chains
 from panda_tdr.incident_report import (
     PROSE_SECTIONS,
-    layman_sections,
     render_incident_report,
     report_sections,
 )
