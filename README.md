@@ -70,3 +70,7 @@ tests/        the tests
 - The same IP doesn't always mean the same person, because of things like VPNs.
 - The severity model learned from a few examples I made from my own rules, so it only repeats those rules.
 - In a break-in, the new account is linked by computer and time. That doesn't prove the attacker made it.
+
+## License
+
+MIT
